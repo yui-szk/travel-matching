@@ -1,0 +1,5 @@
+bucket       = "intern-202509-stg-tf-remote-state"
+key          = "terraform.tfstate"
+region       = "ap-northeast-1"
+use_lockfile = true
+encrypt      = true
