@@ -1,59 +1,49 @@
+# SO Technologies インターン 2025
+
+## API
+
+### コマンド
+
+```shell
+# DB準備
+docker compose up -d db
+
+# APIサーバ立ち上げ
+docker compose up api
+
+# フォーマット
+go tool goimports -w .
+
+# リント
+go tool staticcheck ./...
+
+# テスト
+go test ./...
+```
+
 ## インフラストラクチャ
 
 ### コマンド
 
-- 認証
-
 ```shell
+# 認証
 aws sso login --profile="sot-sandbox"
 export AWS_PROFILE="sot-sandbox"
-```
 
-- base-init
+# init
+make init
 
-```shell
-terraform -chdir=./infra/terraform init -backend-config=stg.tfbackend -reconfigure
-```
+# plan-base
+make plan-base
 
-- base-plan
+# apply-base
+make apply-base
 
-```shell
-terraform -chdir=./infra/terraform plan -var="env=stg"
-```
+# plan-api
+make plan-api
 
-- base-apply
-
-```shell
-terraform -chdir=./infra/terraform apply -var="env=stg"
-```
-
-- base-destroy-expensive
-
-```shell
-terraform -chdir=./infra/terraform destroy -var="env=stg" \
-  -target=aws_eip.nat_a \
-  -target=aws_nat_gateway.a \
-  -target=aws_route_table.private_a \
-  -target=aws_route_table_association.private_a \
-  -target=aws_route_table_association.private_c
-```
-
-- api-init
-
-```shell
-terraform -chdir=./infra/terraform/api init -backend-config=stg.tfbackend -reconfigure
-```
-
-- api-plan
-
-```shell
-terraform -chdir=./infra/terraform/api plan -var="env=stg"
-```
-
-- api-apply
-
-```shell
-terraform -chdir=./infra/terraform/api apply -var="env=stg"
+# apply-api
+make apply-api
 ```
 
 ### Terraform管理対象外
