@@ -32,6 +32,16 @@ resource "aws_iam_role_policy" "ecs_api_execution" {
           "logs:PutLogEvents",
         ],
         "Resource" : "*"
+      },
+      {
+        "Effect" : "Allow",
+        "Action" : [
+          "ssm:GetParameters"
+        ],
+        "Resource" : [
+          data.aws_ssm_parameter.api_host.arn,
+          data.aws_ssm_parameter.api_port.arn
+        ]
       }
     ]
   })

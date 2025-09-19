@@ -41,12 +41,3 @@ locals {
   product      = "intern-202509"
   isProduction = var.env == "prod"
 }
-
-data "terraform_remote_state" "base" {
-  backend = "s3"
-  config = {
-    bucket = local.isProduction ? "intern-202509-prod-tf-remote-state" : "intern-202509-stg-tf-remote-state"
-    key    = "terraform.tfstate"
-    region = "ap-northeast-1"
-  }
-}

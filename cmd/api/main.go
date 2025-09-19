@@ -1,8 +1,10 @@
 package main
 
 import (
+	"cmp"
 	"context"
 	"fmt"
+	"net"
 	"net/http"
 	"os"
 	"os/signal"
@@ -32,7 +34,9 @@ func mainRun(ctx context.Context) error {
 		fmt.Fprintf(w, `{"revision":"%s"}`, revision)
 	})
 
-	s := &http.Server{Addr: "0.0.0.0:8080", Handler: mux}
+	host := cmp.Or(os.Getenv("API_HOST"), "127.0.0.1")
+	port := cmp.Or(os.Getenv("API_PORT"), "8080")
+	s := &http.Server{Addr: net.JoinHostPort(host, port), Handler: mux}
 
 	serveErr := make(chan error)
 	go func() {

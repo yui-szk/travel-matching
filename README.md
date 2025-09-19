@@ -27,6 +27,17 @@ terraform -chdir=./infra/terraform plan -var="env=stg"
 terraform -chdir=./infra/terraform apply -var="env=stg"
 ```
 
+- base-destroy-expensive
+
+```shell
+terraform -chdir=./infra/terraform destroy -var="env=stg" \
+  -target=aws_eip.nat_a \
+  -target=aws_nat_gateway.a \
+  -target=aws_route_table.private_a \
+  -target=aws_route_table_association.private_a \
+  -target=aws_route_table_association.private_c
+```
+
 - api-init
 
 ```shell
@@ -47,6 +58,11 @@ terraform -chdir=./infra/terraform/api apply -var="env=stg"
 
 ### Terraform管理対象外
 
+- GitHub Actionsが利用するIAM IDプロバイダ
+  - token.actions.githubusercontent.com
+- GitHub Actionsが利用するIAMポリシー
+  -  intern-202509-stg-github-actions
 - Terraformステートファイルを管理するAmazon S3のバケット
   - intern-202509-stg-tf-remote-state
 - AWS Systems Manager Parameter Storeのパラメータ
+  - /intern-202509/stg/*

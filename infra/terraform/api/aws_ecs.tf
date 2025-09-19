@@ -36,7 +36,16 @@ resource "aws_ecs_task_definition" "api" {
           hostPort      = 8080
         }
       ]
-      secrets = []
+      secrets = [
+        {
+          name = "API_HOST"
+          valueFrom = data.aws_ssm_parameter.api_host.arn
+        },
+        {
+          name = "API_PORT"
+          valueFrom = data.aws_ssm_parameter.api_port.arn
+        }
+      ]
       logConfiguration = {
         "logDriver" : "awslogs",
         "options" : {
