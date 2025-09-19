@@ -12,3 +12,18 @@ resource "aws_eip" "nat_c" {
     Name = "${local.product}-${var.env}-nat-c"
   }
 }
+
+resource "aws_instance" "bastion" {
+  ami                    = "ami-08a59875ad2a26a5f" # Amazon Linux 2023 kernel-6.1 AMI
+  instance_type          = "t3.micro"              # vCPU: 2, Memory: 1 GiB
+  key_name               = data.aws_key_pair.bastion.key_name
+  subnet_id              = aws_subnet.private_a.id
+  vpc_security_group_ids = [aws_security_group.bastion.id]
+  root_block_device {
+    volume_type = "gp3"
+    volume_size = 30
+  }
+  tags = {
+    Name = "${local.product}-${var.env}-bastion"
+  }
+}

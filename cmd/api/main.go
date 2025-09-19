@@ -3,7 +3,9 @@ package main
 import (
 	"cmp"
 	"context"
+	"database/sql"
 	"fmt"
+	"log"
 	"net"
 	"net/http"
 	"os"
@@ -11,6 +13,8 @@ import (
 	"runtime/debug"
 	"slices"
 	"syscall"
+
+	_ "github.com/go-sql-driver/mysql"
 )
 
 func main() {
@@ -21,6 +25,20 @@ func main() {
 }
 
 func mainRun(ctx context.Context) error {
+	dbHost := cmp.Or(os.Getenv("DB_HOST"), "127.0.0.1")
+	dbPort := cmp.Or(os.Getenv("DB_PORT"), "3306")
+	dbUser := os.Getenv("DB_USER")
+	dbPassword := os.Getenv("DB_PASSWORD")
+	dsn := fmt.Sprintf("%s:%s@tcp(%s)/", dbUser, dbPassword, net.JoinHostPort(dbHost, dbPort))
+	db, err := sql.Open("mysql", dsn)
+	if err != nil {
+		log.Fatalf("failed to open mysql: %s", err)
+	}
+	defer db.Close()
+	if err := db.PingContext(ctx); err != nil {
+		log.Fatalf("failed to connect to mysql: %s", err)
+	}
+
 	mux := http.NewServeMux()
 	mux.HandleFunc("/health", func(w http.ResponseWriter, r *http.Request) {
 		revision := "xxxxxxx"

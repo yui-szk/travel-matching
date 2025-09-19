@@ -38,12 +38,24 @@ resource "aws_ecs_task_definition" "api" {
       ]
       secrets = [
         {
-          name = "API_HOST"
+          name      = "API_HOST"
           valueFrom = data.aws_ssm_parameter.api_host.arn
         },
         {
-          name = "API_PORT"
+          name      = "API_PORT"
           valueFrom = data.aws_ssm_parameter.api_port.arn
+        },
+        {
+          name      = "DB_HOST"
+          valueFrom = data.aws_ssm_parameter.db_host.arn
+        },
+        {
+          name      = "DB_USER"
+          valueFrom = data.aws_ssm_parameter.db_master_username.arn
+        },
+        {
+          name      = "DB_PASSWORD"
+          valueFrom = data.aws_ssm_parameter.db_master_password.arn
         }
       ]
       logConfiguration = {

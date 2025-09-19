@@ -40,7 +40,10 @@ resource "aws_iam_role_policy" "ecs_api_execution" {
         ],
         "Resource" : [
           data.aws_ssm_parameter.api_host.arn,
-          data.aws_ssm_parameter.api_port.arn
+          data.aws_ssm_parameter.api_port.arn,
+          data.aws_ssm_parameter.db_host.arn,
+          data.aws_ssm_parameter.db_master_username.arn,
+          data.aws_ssm_parameter.db_master_password.arn
         ]
       }
     ]

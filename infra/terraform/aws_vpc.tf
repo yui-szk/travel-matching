@@ -133,3 +133,24 @@ resource "aws_route_table_association" "private_c" {
   subnet_id      = aws_subnet.private_c.id
   route_table_id = local.isProduction ? aws_route_table.private_c[0].id : aws_route_table.private_a.id
 }
+
+resource "aws_ec2_instance_connect_endpoint" "ec2ice" {
+  subnet_id          = aws_subnet.private_a.id
+  security_group_ids = [aws_security_group.ec2ice.id]
+  tags = {
+    Name = "${local.product}-${var.env}-eic"
+  }
+}
+
+resource "aws_security_group" "ec2ice" {
+  name   = "${local.product}-${var.env}-ec2ice"
+  vpc_id = aws_vpc.main.id
+}
+
+resource "aws_vpc_security_group_egress_rule" "ec2ice_egress" {
+  security_group_id = aws_security_group.ec2ice.id
+  from_port         = 22
+  to_port           = 22
+  ip_protocol       = "tcp"
+  cidr_ipv4         = aws_subnet.private_a.cidr_block
+}

@@ -64,5 +64,7 @@ terraform -chdir=./infra/terraform/api apply -var="env=stg"
   -  intern-202509-stg-github-actions
 - Terraformステートファイルを管理するAmazon S3のバケット
   - intern-202509-stg-tf-remote-state
+- 踏み台サーバ向けキーペア
+  - intern-202509-stg-bastion
 - AWS Systems Manager Parameter Storeのパラメータ
   - /intern-202509/stg/*
