@@ -15,6 +15,7 @@ import (
 	"syscall"
 
 	_ "github.com/go-sql-driver/mysql"
+	"github.com/rs/cors"
 )
 
 func main() {
@@ -54,7 +55,8 @@ func mainRun(ctx context.Context) error {
 
 	host := cmp.Or(os.Getenv("API_HOST"), "127.0.0.1")
 	port := cmp.Or(os.Getenv("API_PORT"), "8080")
-	s := &http.Server{Addr: net.JoinHostPort(host, port), Handler: mux}
+	c := cors.AllowAll()
+	s := &http.Server{Addr: net.JoinHostPort(host, port), Handler: c.Handler(mux)}
 
 	serveErr := make(chan error)
 	go func() {
