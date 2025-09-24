@@ -7,7 +7,7 @@ resource "aws_s3_bucket" "web" {
 }
 
 data "aws_iam_policy_document" "web" {
-  version   = "2012-10-17"
+  version = "2012-10-17"
   # policy_id = "PolicyForCloudFrontPrivateContent"
 
   statement {
@@ -15,17 +15,17 @@ data "aws_iam_policy_document" "web" {
     effect = "Allow"
 
     principals {
-      type = "Service"
+      type        = "Service"
       identifiers = ["cloudfront.amazonaws.com"]
     }
 
-    actions = ["s3:GetObject"]
+    actions   = ["s3:GetObject"]
     resources = ["${aws_s3_bucket.web.arn}/*"]
 
     condition {
       test     = "StringEquals"
       variable = "AWS:SourceArn"
-      values = [aws_cloudfront_distribution.web.arn]
+      values   = [aws_cloudfront_distribution.web.arn]
     }
   }
 }

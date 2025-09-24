@@ -61,3 +61,11 @@ output "aws_ecr_repository_api_repository_url" {
 output "aws_ecs_cluster_id" {
   value = aws_ecs_cluster.main.id
 }
+
+output "aws_route53_zone_zone_id" {
+  value = aws_route53_zone.primary.zone_id
+}
+
+output "aws_acm_certificate_primary_arn" {
+  value = aws_acm_certificate.primary.arn
+}

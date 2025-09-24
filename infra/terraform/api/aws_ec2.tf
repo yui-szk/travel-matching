@@ -8,28 +8,23 @@ resource "aws_lb" "api" {
 
 resource "aws_lb_listener" "api_http" {
   load_balancer_arn = aws_lb.api.arn
-  port              = 80
   protocol          = "HTTP"
+  port              = 80
   default_action {
-    type = "fixed-response"
-    fixed_response {
-      content_type = "text/plain"
-      message_body = "404 Not Found"
-      status_code  = 404
-    }
-  }
-}
-
-resource "aws_lb_listener_rule" "api" {
-  listener_arn = aws_lb_listener.api_http.arn
-  action {
     type             = "forward"
     target_group_arn = aws_lb_target_group.api.arn
   }
-  condition {
-    path_pattern {
-      values = ["*"]
-    }
+}
+
+resource "aws_lb_listener" "api_https" {
+  load_balancer_arn = aws_lb.api.arn
+  protocol          = "HTTPS"
+  port              = 443
+  ssl_policy        = "ELBSecurityPolicy-TLS13-1-2-Res-2021-06"
+  certificate_arn   = data.terraform_remote_state.base.outputs.aws_acm_certificate_primary_arn
+  default_action {
+    type             = "forward"
+    target_group_arn = aws_lb_target_group.api.arn
   }
 }
 

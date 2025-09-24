@@ -12,8 +12,8 @@ resource "aws_cloudfront_distribution" "web" {
   }
 
   default_cache_behavior {
-    allowed_methods = ["GET", "HEAD"]
-    cached_methods = ["GET", "HEAD"]
+    allowed_methods  = ["GET", "HEAD"]
+    cached_methods   = ["GET", "HEAD"]
     target_origin_id = "S3-${aws_s3_bucket.web.id}"
 
     forwarded_values {
@@ -32,8 +32,8 @@ resource "aws_cloudfront_distribution" "web" {
 
   ordered_cache_behavior {
     path_pattern     = "/static/*"
-    allowed_methods = ["GET", "HEAD"]
-    cached_methods = ["GET", "HEAD"]
+    allowed_methods  = ["GET", "HEAD"]
+    cached_methods   = ["GET", "HEAD"]
     target_origin_id = "S3-${aws_s3_bucket.web.id}"
 
     forwarded_values {
