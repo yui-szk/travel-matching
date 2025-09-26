@@ -16,6 +16,8 @@ import (
 
 	_ "github.com/go-sql-driver/mysql"
 	"github.com/rs/cors"
+
+	"github.com/TechLoCo/intern-202509-regional-app/cmd/api/handlers"
 )
 
 func main() {
@@ -30,7 +32,8 @@ func mainRun(ctx context.Context) error {
 	dbPort := cmp.Or(os.Getenv("DB_PORT"), "3306")
 	dbUser := os.Getenv("DB_USER")
 	dbPassword := os.Getenv("DB_PASSWORD")
-	dsn := fmt.Sprintf("%s:%s@tcp(%s)/", dbUser, dbPassword, net.JoinHostPort(dbHost, dbPort))
+	dbName := cmp.Or(os.Getenv("DB_NAME"), "app")
+	dsn := fmt.Sprintf("%s:%s@tcp(%s)/%s", dbUser, dbPassword, net.JoinHostPort(dbHost, dbPort), dbName)
 	db, err := sql.Open("mysql", dsn)
 	if err != nil {
 		log.Fatalf("failed to open mysql: %s", err)
@@ -52,6 +55,8 @@ func mainRun(ctx context.Context) error {
 		w.Header().Set("Content-Type", "application/json")
 		fmt.Fprintf(w, `{"revision":"%s"}`, revision)
 	})
+
+	mux.HandleFunc("/users", handlers.NewUserHandler(db).FindUserByName) // ユーザー検索エンドポイントを追加
 
 	host := cmp.Or(os.Getenv("API_HOST"), "127.0.0.1")
 	port := cmp.Or(os.Getenv("API_PORT"), "8080")
