@@ -15,17 +15,21 @@ apply-base: ## 実行基盤を管理するTerraformモジュールの変更を�
 
 .PHONY: plan-api
 plan-api: ## APIの実行環境を管理するTerraformモジュールの変更差分を表示する
-	terraform -chdir=./infra/terraform/api plan -var="api_image_tag=$$(git rev-parse origin/main)" -var="env=stg"
+	terraform -chdir=./infra/terraform/api plan -var="api_image_tag=$$(git rev-parse origin/production)" -var="env=stg"
 
 .PHONY: apply-api
 apply-api: ## APIの実行環境を管理するTerraformモジュールの変更を適用する
-	terraform -chdir=./infra/terraform/api apply -var="api_image_tag=$$(git rev-parse origin/main)" -var="env=stg"
+	terraform -chdir=./infra/terraform/api apply -var="api_image_tag=$$(git rev-parse origin/production)" -var="env=stg"
 
 .PHONY: destroy-expensive
 destroy-expensive: ## 費用のかかるリソースを削除する
-	terraform -chdir=./infra/terraform/api destroy -var="api_image_tag=$$(git rev-parse origin/main)" -var="env=stg" -auto-approve
+	terraform -chdir=./infra/terraform/api destroy -var="api_image_tag=$$(git rev-parse origin/production)" -var="env=stg" -auto-approve \
+	  -target=aws_ecs_service.api \
+	  -target=aws_lb.api
 	terraform -chdir=./infra/terraform destroy -var="env=stg" -auto-approve \
 	  -target=aws_eip.nat_a \
+	  -target=aws_eip.bastion \
+	  -target=aws_eip_association.bastion \
 	  -target=aws_nat_gateway.a \
 	  -target=aws_route_table.private_a \
 	  -target=aws_route_table_association.private_a \
