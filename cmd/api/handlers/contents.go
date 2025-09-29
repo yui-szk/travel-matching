@@ -19,7 +19,7 @@ func NewContensHandler(db *sql.DB) *ContentsHandler {
 	}
 }
 
-func (h *ContentsHandler) getContens(w http.ResponseWriter, r *http.Request) {
+func (h *ContentsHandler) GetContens(w http.ResponseWriter, r *http.Request) {
 	// GETリクエスト以外は拒否
 	if r.Method != http.MethodGet {
 		http.Error(w, "Method not allowed", http.StatusMethodNotAllowed)
@@ -108,21 +108,30 @@ func (h *ContentsHandler) getContens(w http.ResponseWriter, r *http.Request) {
 			Category:    categoryIdTOName[item.CategoryID], // カテゴリーIDをカテゴリー名に変換
 			ImageURL:    item.ImageURL,
 			Title:       item.Title,
-			Summary:     item.Summary,
-			Description: item.Description,
-			WebsiteURL:  item.WebsiteURL,
-			Location:    item.Location,
-			Address:     item.Address,
+			Summary:     convertNullStringToString(item.Summary),
+			Description: convertNullStringToString(item.Description),
+			WebsiteURL:  convertNullStringToString(item.WebsiteURL),
+			Location:    convertNullStringToString(item.Location),
+			Address:     convertNullStringToString(item.Address),
 		}
 		itemsRes = append(itemsRes, itemRes)
 	}
 
 	// JSONレスポンスを生成
-	w.Header().Set("Content-Type", "application/json")
+	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 
 	if err := json.NewEncoder(w).Encode(itemsRes); err != nil {
 		log.Printf("JSON encode error: %v", err)
 		http.Error(w, "Failed to encode JSON response", http.StatusInternalServerError)
 	}
 
+}
+
+// sql.NullStringをstringに変換する関数
+func convertNullStringToString(sqlString sql.NullString) string {
+	if sqlString.Valid {
+		return sqlString.String
+	} else {
+		return ""
+	}
 }
