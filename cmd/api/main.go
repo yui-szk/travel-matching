@@ -33,7 +33,7 @@ func mainRun(ctx context.Context) error {
 	dbUser := os.Getenv("DB_USER")
 	dbPassword := os.Getenv("DB_PASSWORD")
 	dbName := cmp.Or(os.Getenv("DB_NAME"), "app")
-	dsn := fmt.Sprintf("%s:%s@tcp(%s)/%s", dbUser, dbPassword, net.JoinHostPort(dbHost, dbPort), dbName)
+	dsn := fmt.Sprintf("%s:%s@tcp(%s)/%s?charset=utf8mb4", dbUser, dbPassword, net.JoinHostPort(dbHost, dbPort), dbName)
 	db, err := sql.Open("mysql", dsn)
 	if err != nil {
 		log.Fatalf("failed to open mysql: %s", err)
@@ -52,12 +52,13 @@ func mainRun(ctx context.Context) error {
 			}
 		}
 
-		w.Header().Set("Content-Type", "application/json")
+		w.Header().Set("Content-Type", "application/json; charset=UTF-8")
 		fmt.Fprintf(w, `{"revision":"%s"}`, revision)
 	})
 
 	mux.HandleFunc("/users", handlers.NewUserHandler(db).FindUserByName) // ユーザー検索エンドポイントを追加
 	mux.HandleFunc("/likes", handlers.NewLikeHandler(db).PostLikesHandler)
+	mux.HandleFunc("/contents", handlers.NewContensHandler(db).GetContens) // コンテンツ取得エンドポイント
 
 	host := cmp.Or(os.Getenv("API_HOST"), "127.0.0.1")
 	port := cmp.Or(os.Getenv("API_PORT"), "8080")
