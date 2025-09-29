@@ -52,7 +52,7 @@ func mainRun(ctx context.Context) error {
 			}
 		}
 
-		w.Header().Set("Content-Type", "application/json")
+		w.Header().Set("Content-Type", "application/json; charset=UTF-8")
 		fmt.Fprintf(w, `{"revision":"%s"}`, revision)
 	})
 
