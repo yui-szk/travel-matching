@@ -60,6 +60,7 @@ func mainRun(ctx context.Context) error {
 	http.HandleFunc("/likes", func(w http.ResponseWriter, r *http.Request) {//ユーザー検索エンドポイントを追加
 		if r.Method == http.MethodGet {
 			//likes一覧を返す
+			handlers.GetLikedHandler(db)(w, r)
 		} else if r.Method == http.MethodPost {
 			//likesに追加する
 		} else {

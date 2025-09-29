@@ -1,5 +1,5 @@
 package models
-
+//DBとやり取りする処理
 import "database/sql"
 
 //LikeContentはユーザがLikeしたコンテンツを表します
