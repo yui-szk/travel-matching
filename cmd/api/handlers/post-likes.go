@@ -100,7 +100,7 @@ func (h *LikeHandler) PostLikesHandler(w http.ResponseWriter, r *http.Request) {
 		req.UserID, req.ContentID,
 	)
 
-	// エラーハンドリングはAIに任せました
+	// エラーハンドリングのやり方もAIに聞きました
 
 	// サーバーエラーチェック
 	if err != nil {
@@ -131,7 +131,7 @@ func (h *LikeHandler) PostLikesHandler(w http.ResponseWriter, r *http.Request) {
 		Success: true,
 		Message: "Likeリストに追加しました",
 		Data: &models.Like{
-			ID:        int(likeID), // 実際に保存されたID
+			ID:        int(likeID),
 			UserID:    req.UserID,
 			ContentID: req.ContentID,
 		},
