@@ -57,13 +57,14 @@ func mainRun(ctx context.Context) error {
 	})
 
 	mux.HandleFunc("/users", handlers.NewUserHandler(db).FindUserByName) // ユーザー検索エンドポイントを追加
-	http.HandleFunc("/likes", func(w http.ResponseWriter, r *http.Request) {//ユーザー検索エンドポイントを追加
-		if r.Method == http.MethodGet {
+	mux.HandleFunc("/likes", func(w http.ResponseWriter, r *http.Request) {//ユーザー検索エンドポイントを追加
+		switch r.Method {
+		case http.MethodGet:
 			//likes一覧を返す
 			handlers.GetLikedHandler(db)(w, r)
-		} else if r.Method == http.MethodPost {
+		case http.MethodPost:
 			//likesに追加する
-		} else {
+		default:
 			http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
 		}
 	})

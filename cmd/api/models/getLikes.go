@@ -24,7 +24,7 @@ func GetLikedContents(db *sql.DB) ([]LikeContent, error) {
 	//([]LinkedContent, error)=>返り値
 	//[]LikeContent=>LikeContentのスライス(配列ではない)
 	query := `
-	SELECT c.id, c.user_id, c.summary, c.image_url, c.location
+	SELECT c.id, l.user_id, c.summary, c.image_url, c.location
 	FROM contents c
 	JOIN likes l ON c.id = l.content_id
 	`
