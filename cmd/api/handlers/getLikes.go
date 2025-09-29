@@ -9,8 +9,31 @@ import (
 
 )
 
-
 //AIで生成したコードを対話しながら改良しました(ベースはAIです)========================
+type LikesHandler struct {
+	db *sql.DB
+}
+
+func NewLikesHandler(db *sql.DB) *LikesHandler {
+	return &LikesHandler{
+		db: db,
+	}
+}
+
+//GETかPOSTの判別
+func (h *LikesHandler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
+	switch r.Method {
+	case http.MethodGet:
+		GetLikedHandler(h.db)(w, r)// 返ってきた HandlerFunc を実行
+	case http.MethodPost:
+		// h.CreateLikeHandler()(w, r) みたいに追加予定
+	default:
+		http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
+	}
+}
+
+
+//GET用
 func GetLikedHandler(db *sql.DB) http.HandlerFunc {
 	//戻り値:HandlerFunc(HTTPで呼ばれる関数の型)
 	//型安全でhttpサーバはHandlerFuncの型の関数しか受け取れない

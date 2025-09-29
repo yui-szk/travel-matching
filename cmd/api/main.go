@@ -57,18 +57,7 @@ func mainRun(ctx context.Context) error {
 	})
 
 	mux.HandleFunc("/users", handlers.NewUserHandler(db).FindUserByName) // ユーザー検索エンドポイントを追加
-	mux.HandleFunc("/likes", func(w http.ResponseWriter, r *http.Request) {//ユーザー検索エンドポイントを追加
-		switch r.Method {
-		case http.MethodGet:
-			//likes一覧を返す
-			handlers.GetLikedHandler(db)(w, r)
-		case http.MethodPost:
-			//likesに追加する
-		default:
-			http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
-		}
-	})
-	
+	mux.HandleFunc("/likes", handlers.NewLikesHandler(db).ServeHTTP)//ユーザーLikesエンドポイントを追加
 
 	host := cmp.Or(os.Getenv("API_HOST"), "127.0.0.1")
 	port := cmp.Or(os.Getenv("API_PORT"), "8080")
