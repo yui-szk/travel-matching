@@ -27,6 +27,10 @@ func (h *LikesHandler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		GetLikedHandler(h.db)(w, r)// 返ってきた HandlerFunc を実行
 	case http.MethodPost:
 		// h.CreateLikeHandler()(w, r) みたいに追加予定
+		// 仮ハンドラ
+		// w.Header().Set("Content-Type", "application/json")
+    	// w.WriteHeader(http.StatusOK)
+    	// w.Write([]byte(`{"message":"POST received!"}`))
 	default:
 		http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
 	}
