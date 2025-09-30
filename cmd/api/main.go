@@ -58,7 +58,8 @@ func mainRun(ctx context.Context) error {
 
 	mux.HandleFunc("/users", handlers.NewUserHandler(db).FindUserByName) // ユーザー検索エンドポイントを追加
 	mux.HandleFunc("/likes", handlers.NewLikesHandler(db).ServeHTTP)//ユーザーLikesエンドポイントを追加
-	mux.HandleFunc("/contents", handlers.NewContensHandler(db).GetContens) // コンテンツ取得エンドポイント
+	mux.HandleFunc("/contents", handlers.NewContentsHandler(db).GetContents) // コンテンツ取得エンドポイント
+    mux.HandleFunc("/contents/category", handlers.NewContentsHandler(db).GetContentsByCategory)
 
 	host := cmp.Or(os.Getenv("API_HOST"), "127.0.0.1")
 	port := cmp.Or(os.Getenv("API_PORT"), "8080")

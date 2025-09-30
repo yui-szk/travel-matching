@@ -18,7 +18,7 @@ type Content struct {
 }
 
 // データベースの構造に合わせてフィールドを定義
-type Content_category struct {
+type ContentCategory struct {
 	ID   int    `json:"id"`
 	Name string `json:"name"`
 }
