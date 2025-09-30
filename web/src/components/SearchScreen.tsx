@@ -30,13 +30,11 @@ export function SearchScreen() {
 
             <div className="flex-1 px-4 overflow-y-auto">
                 <div className="bg-white rounded-lg p-4 shadow-sm">
-                    <h2 className="text-lg font-semibold mb-4 text-gray-700">カテゴリ</h2>
-
                     <div className="space-y-3">
                         {categories.map(category => (
                             <label
                                 key={category.id}
-                                className="flex items-center p-3 border rounded-lg cursor-pointer hover:bg-gray-50 transition-colors"
+                                className="flex items-center px-3 py-2 rounded-lg cursor-pointer hover:bg-gray-50 transition-colors"
                             >
                                 <input
                                     type="checkbox"
