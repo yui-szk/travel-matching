@@ -7,7 +7,6 @@ import './App.css'
 const dummyData = [
   {
     id: 1,
-    category_id: 2,
     image_url: "/mountain-landscape.png",
     title: "青葉城",
     summary: "仙台市青葉区の城跡にある観光地",
@@ -19,7 +18,6 @@ const dummyData = [
   },
   {
     id: 2,
-    category_id: 2,
     image_url: "/traditional-japanese-temple.jpg",
     title: "瑞鳳殿",
     summary: "伊達政宗の霊廟として建てられた",
@@ -31,7 +29,6 @@ const dummyData = [
   },
   {
     id: 3,
-    category_id: 4,
     image_url: "/modern-art-museum.png",
     title: "仙台市博物館",
     summary: "仙台の歴史と文化を学べる",
@@ -43,7 +40,6 @@ const dummyData = [
   },
   {
     id: 4,
-    category_id: 2,
     image_url: "/beautiful-japanese-garden.jpg",
     title: "定禅寺通",
     summary: "ケヤキ並木が美しい通り",
@@ -55,7 +51,6 @@ const dummyData = [
   },
   {
     id: 5,
-    category_id: 4,
     image_url: "/traditional-japanese-market.jpg",
     title: "仙台朝市",
     summary: "新鮮な海産物と地元の味",
@@ -66,7 +61,6 @@ const dummyData = [
   },
   {
     id: 6,
-    category_id: 4,
     image_url: "/modern-shopping-district.jpg",
     title: "一番町",
     summary: "仙台最大の繁華街",
@@ -78,7 +72,6 @@ const dummyData = [
   },
   {
     id: 7,
-    category_id: 4,
     image_url: "/beautiful-park-with-cherry-blossoms.jpg",
     title: "西公園",
     summary: "桜の名所として有名",
@@ -89,7 +82,6 @@ const dummyData = [
   },
   {
     id: 8,
-    category_id: 2,
     image_url: "/traditional-japanese-shrine.jpg",
     title: "大崎八幡宮",
     summary: "国宝に指定された神社",
@@ -100,7 +92,6 @@ const dummyData = [
   },
   {
     id: 9,
-    category_id: 2,
     image_url: "/modern-observation-deck.jpg",
     title: "SS30展望フロア",
     summary: "地上30階からの絶景",
@@ -112,7 +103,6 @@ const dummyData = [
   },
   {
     id: 10,
-    category_id: 2,
     image_url: "/beautiful-waterfall-in-nature.jpg",
     title: "秋保大滝",
     summary: "日本三大名瀑の一つ",
