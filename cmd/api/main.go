@@ -56,7 +56,8 @@ func mainRun(ctx context.Context) error {
 		fmt.Fprintf(w, `{"revision":"%s"}`, revision)
 	})
 
-	mux.HandleFunc("/users", handlers.NewUserHandler(db).FindUserByName)   // ユーザー検索エンドポイント
+	mux.HandleFunc("/users", handlers.NewUserHandler(db).FindUserByName) // ユーザー検索エンドポイントを追加
+	mux.HandleFunc("/likes", handlers.NewLikesHandler(db).ServeHTTP)//ユーザーLikesエンドポイントを追加
 	mux.HandleFunc("/contents", handlers.NewContensHandler(db).GetContens) // コンテンツ取得エンドポイント
 
 	host := cmp.Or(os.Getenv("API_HOST"), "127.0.0.1")
