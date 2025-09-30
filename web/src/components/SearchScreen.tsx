@@ -1,4 +1,6 @@
 import {useState} from 'react'
+import {fetchContentsByCategory} from '../api/api'
+import type { Content } from '../types/types';
 
 const categories = [
     {id: 1, label: '食べ物', checked: false},
@@ -7,7 +9,12 @@ const categories = [
     {id: 4, label: '施設', checked: false},
 ]
 
-export function SearchScreen() {
+type SearchScreenProps = {
+    setCards: (cards: Content[]) => void;
+    setActiveTab: (React.Dispatch<React.SetStateAction<"home" | "search" | "likes" | "user">>);
+};
+
+export function SearchScreen({ setCards, setActiveTab }: SearchScreenProps) {
     const [selectedCategories, setSelectedCategories] = useState<number[]>([])
 
     const handleCategoryToggle = (categoryId: number) => {
@@ -18,8 +25,20 @@ export function SearchScreen() {
         )
     }
 
-    const handleSearch = () => {
-        console.log('Searching with categories:', selectedCategories)
+    const handleSearch = async () => {
+        if (selectedCategories.length === 0) {
+            alert('カテゴリを選択してください')
+            return
+        }
+        try {
+            const contents = await fetchContentsByCategory(selectedCategories);
+            console.log('Fetched contents:', contents);
+            setCards(contents);
+            setActiveTab('home');
+        } catch (error) {
+            console.error('API error:', error)
+            alert('コンテンツ取得に失敗しました')
+        }
     }
 
     return (
@@ -30,13 +49,11 @@ export function SearchScreen() {
 
             <div className="flex-1 px-4 overflow-y-auto">
                 <div className="bg-white rounded-lg p-4 shadow-sm">
-                    <h2 className="text-lg font-semibold mb-4 text-gray-700">カテゴリ</h2>
-
                     <div className="space-y-3">
                         {categories.map(category => (
                             <label
                                 key={category.id}
-                                className="flex items-center p-3 border rounded-lg cursor-pointer hover:bg-gray-50 transition-colors"
+                                className="flex items-center px-3 py-2 rounded-lg cursor-pointer hover:bg-gray-50 transition-colors"
                             >
                                 <input
                                     type="checkbox"

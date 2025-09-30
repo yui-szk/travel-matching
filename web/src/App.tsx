@@ -152,7 +152,7 @@ function App() {
                     </div>
                 );
             case 'search':
-                return <SearchScreen/>;
+                return <SearchScreen setCards={setCards} setActiveTab={setActiveTab} />;
             case 'likes':
                 return <LikedListScreen likedCards={likedCards} onCardClick={handleCardClick}/>;
             case 'user':
