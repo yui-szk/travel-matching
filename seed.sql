@@ -75,7 +75,7 @@ INSERT INTO contents (category_id, title, summary, description, image_url, websi
 (2, '大歩危小歩危', '吉野川が刻んだ、2億年の時が生んだ渓谷美', '結晶片岩が水蝕されてできた渓谷は、大理石の彫刻のよう。遊覧船から見上げる絶壁や、ラフティングで体感する激流など、大自然の迫力を満喫できます。', 'https://miyoshi-tourism.jp/wp-content/uploads/2023/06/KKZ4804-W2000px.jpg', 'https://miyoshi-tourism.jp/', '徳島県三好市', '徳島県三好市'),
 (2, '三内丸山遺跡', '縄文時代の暮らしを体感できる、日本最大級の集落跡', '約5900年前から4200年前にかけての縄文時代の大規模集落跡。復元された大型掘立柱建物や竪穴住居から、当時の人々の高い技術力と文化を学ぶことができます。', 'https://www.driveplaza.com/trip/michinohosomichi/ver199/images/ver199_p7_1.jpg', 'https://sannaimaruyama.pref.aomori.jp/', '青森県青森市', '青森県青森市三内丸山305'),
 (2, '軍艦島（端島）', '海上に浮かぶ、近代日本の栄華を物語る産業遺産', 'かつて海底炭鉱で栄え、最盛期には東京以上の人口密度を誇った島。今は無人となり、高層アパート群が静かに佇む姿から、日本の近代化の歴史を肌で感じられます。', 'https://www.at-nagasaki.jp/storage/tourism_attractions/51797/responsive_images/YAWQDrK7vE2oOLmNq9zdyRqcjBHEZyDmiO080CeP__1673_1116.jpg', 'https://www.gunkanjima-concierge.com/', '長崎県長崎市', '長崎県長崎市高島町端島'),
-(3, 'ねぶた祭り', '巨大な灯篭山車が練り歩く、東北の夏の魂', '武者や神話をかたどった巨大な灯篭「ねぶた」が、囃子の音色と「ラッセーラー」の掛け声と共に青森の夜を練り歩く、情熱的なお祭りです。', 'https://www.nippon.com/ja/ncommon/contents/guide-to-japan/2635414/2635414.jpg', '青森県青森市', '青森県青森市'),
+(3, 'ねぶた祭り', '巨大な灯篭山車が練り歩く、東北の夏の魂', '武者や神話をかたどった巨大な灯篭「ねぶた」が、囃子の音色と「ラッセーラー」の掛け声と共に青森の夜を練り歩く、情熱的なお祭りです。', 'https://www.nippon.com/ja/ncommon/contents/guide-to-japan/2635414/2635414.jpg',  'https://www.nebuta.jp/' ,'青森県青森市', '青森県青森市'),
 (3, '祇園祭', '千年の歴史を誇る、京都の豪華絢爛な夏祭り', '7月の1ヶ月間にわたって行われる八坂神社の祭礼。特に、豪華な懸装品で飾られた巨大な山鉾が都大路を巡行する「山鉾巡行」は圧巻です。', 'https://lh5.googleusercontent.com/proxy/k0h9XgGXsNf-qSxIMpj8SkzwBdAcz5x62eRcg-EJUCacMBK4rwiurnhJQMv6JHNQdwpIbUu84tjkZz83rIQUyvGVU-TrIdZV', 'http://www.gionmatsuri.or.jp/', '京都府京都市', '京都府京都市'),
 (3, 'よさこい祭り', '鳴子が響く！エネルギッシュな高知のカーニバル', '鳴子を手に、各チームが独創的な衣装と振り付けで街を踊り歩く、エネルギッシュな祭り。自由でパワフルな演舞が観る者を魅了します。', 'https://discoverjapan-web.com/wp-content/uploads/2022/07/35bb601d403b531538058cb8b42abfb7.jpg', 'https://www.city.kochi.kochi.jp/site/kanko/yosakoimatsuri.html', '高知県高知市', '高知県高知市'),
 (3, '雪まつり', '札幌の冬を彩る、壮大な雪と氷のアート展', '世界中から観光客が訪れる、日本最大の冬の祭典。大通公園に立ち並ぶ精巧で巨大な雪像や、夜のライトアップが幻想的な氷像など見どころ満載です。', 'https://www.snowfes.com/common/img/p-venue/img-odori01.webp', 'https://www.snowfes.com/', '北海道札幌市', '北海道札幌市'),
@@ -109,11 +109,3 @@ INSERT INTO users (id, name, email, password, role_id) VALUES
 (4, '一般ユーザー3', 'user3@example.com', 'hashed_password_for_user3', 2),
 (5, '一般ユーザー4', 'user4@example.com', 'hashed_password_for_user4', 2),
 (6, '一般ユーザー5', 'user5@example.com', 'hashed_password_for_user5', 2);
-
--- likes テーブルにサンプルデータを追加
-INSERT INTO likes (user_id, content_id) VALUES
-(1, 1), 
-(1, 2),  
-(1, 3),  
-(1, 4),  
-(1, 5); 
