@@ -19,6 +19,7 @@ export interface Content {
 export interface LikeContent {
     id: number
     user_id: string
+    title: string
     summary: string
     image_url: string
     location: string

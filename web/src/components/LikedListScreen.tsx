@@ -1,8 +1,8 @@
-import type {Content} from "../types/types";
+import type {Content, LikeContent} from "../types/types";
 
 interface LikedListScreenProps {
-    likedCards: Content[]
-    onCardClick: (card: Content) => void
+    likedCards: LikeContent[]
+    onCardClick: (card: Content | LikeContent) => void
 }
 
 export function LikedListScreen({likedCards, onCardClick}: LikedListScreenProps) {

@@ -5,15 +5,15 @@ import {SearchScreen} from "./components/SearchScreen.tsx";
 import {LikedListScreen} from "./components/LikedListScreen.tsx";
 import {UserScreen} from "./components/UserScreen.tsx";
 import './App.css'
-import type {Content} from "./types/types.ts";
-import {fetchContents} from "./api/api.ts";
+import type {Content, LikeContent} from "./types/types.ts";
+import {fetchContents, fetchLikeContents, createLikeRecord} from "./api/api.ts";
 
 
 function App() {
     const [cards, setCards] = useState<Content[]>([])
     const [selectedCard, setSelectedCard] = useState<Content | null>(null)
     const [currentIndex, setCurrentIndex] = useState(0)
-    const [likedCards, setLikedCards] = useState<Content[]>([])
+    const [likedCards, setLikedCards] = useState<LikeContent[]>([])
     const [activeTab, setActiveTab] = useState<'home' | 'search' | 'likes' | 'user'>('home')
 
     useEffect(() => {
@@ -24,11 +24,37 @@ function App() {
         loadContents();
     }, []);
 
-    const handleSwipe = (direction: "left" | "right") => {
+    // Likeリストタブに遷移したときにLikeコンテンツを取得
+    useEffect(() => {
+        if (activeTab === 'likes') {
+            const loadLikeContents = async () => {
+                try {
+                    const likeContents = await fetchLikeContents();
+                    setLikedCards(likeContents);
+                } catch (error) {
+                    console.error('Failed to fetch like contents:', error);
+                }
+            };
+            loadLikeContents();
+        }
+    }, [activeTab]);
+
+    const handleSwipe = async (direction: "left" | "right") => {
         if (direction === "right") {
             console.log("Liked:", cards[0]?.title)
             if (cards[0]) {
-                setLikedCards((prev) => [...prev, cards[0]])
+                try {
+                    // APIを呼び出してLikeを追加
+                    await createLikeRecord({
+                        user_id: 1, // 仮のユーザーID
+                        content_id: cards[0].id
+                    });
+
+                    // API呼び出し成功時はローカル状態は更新しない
+                    // Likeリストタブに遷移した時に最新データを取得する
+                } catch (error) {
+                    console.error('Failed to create like record:', error);
+                }
             }
         } else {
             console.log("Passed:", cards[0]?.title)
@@ -44,17 +70,32 @@ function App() {
         setCurrentIndex((prev) => prev + 1)
     }
 
-    const handleLike = () => {
+    const handleLike = async () => {
         console.log("Liked via button:", cards[0]?.title)
         if (cards[0]) {
-            setLikedCards((prev) => [...prev, cards[0]])
+            try {
+                // APIを呼び出してLikeを追加
+                await createLikeRecord({
+                    user_id: 1, // 仮のユーザーID
+                    content_id: cards[0].id
+                });
+
+                // API呼び出し成功時はローカル状態は更新しない
+                // Likeリストタブに遷移した時に最新データを取得する
+            } catch (error) {
+                console.error('Failed to create like record:', error);
+            }
         }
         setCards((prev) => prev.slice(1))
         setCurrentIndex((prev) => prev + 1)
     }
 
-    const handleCardClick = (card: Content) => {
-        setSelectedCard(card)
+    const handleCardClick = (card: Content | LikeContent) => {
+        // Contentの場合のみ詳細モーダルを表示
+        if ('category' in card) {
+            setSelectedCard(card as Content)
+        }
+        // LikeContentの場合は何もしない（詳細情報が不足しているため）
     }
 
     const handleCloseModal = () => {
@@ -65,7 +106,6 @@ function App() {
         const contents = await fetchContents();
         setCards(contents)
         setCurrentIndex(0)
-        setLikedCards([])
     }
 
     const renderContent = () => {
