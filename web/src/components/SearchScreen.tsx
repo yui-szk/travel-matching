@@ -1,4 +1,5 @@
 import {useState} from 'react'
+import {fetchContentsByCategory} from '../api/api'
 
 const categories = [
     {id: 1, label: '食べ物', checked: false},
@@ -18,8 +19,19 @@ export function SearchScreen() {
         )
     }
 
-    const handleSearch = () => {
-        console.log('Searching with categories:', selectedCategories)
+    const handleSearch = async () => {
+        if (selectedCategories.length === 0) {
+            alert('カテゴリを選択してください')
+            return
+        }
+        try {
+            const contents = await fetchContentsByCategory(selectedCategories);
+            console.log('Fetched contents:', contents)
+            // TODO: 取得したcontentsを画面に表示する処理を追加
+        } catch (error) {
+            console.error('API error:', error)
+            alert('コンテンツ取得に失敗しました')
+        }
     }
 
     return (

@@ -1,4 +1,3 @@
-// 筋トレアプリのAPI通信を行う関数群
 // バックエンドAPIとの通信をここで一元管理します
 // APIのベースURL（開発時はlocalhost:8080）
 import type {ApiError, Content, LikeContent, LikeRecordInput} from "../types/types.ts";
@@ -28,6 +27,19 @@ export const fetchContents = async (): Promise<Content[]> => {
 
     const contents: Content[] = await response.json()
 
+    return contents
+}
+
+// [GET] /contents/category?category_ids=xxx
+// カテゴリIDでコンテンツ取得
+export const fetchContentsByCategory = async (categoryId: number[]): Promise<Content[]> => {
+    const ids = categoryId.join(',');
+    console.log(ids);
+    const response = await fetch(`${API_BASE_URL}/contents/category?category_ids=${ids}`)
+    if (!response.ok) {
+        await throwApiError(response)
+    }
+    const contents: Content[] = await response.json()
     return contents
 }
 
