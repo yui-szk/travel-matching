@@ -68,7 +68,7 @@ func (h *UserHandler) FindUserByName(w http.ResponseWriter, r *http.Request) {
 	}
 
 	// JSONレスポンスを生成
-	w.Header().Set("Content-Type", "application/json")
+	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	if len(users) == 0 {
 		w.WriteHeader(http.StatusNotFound)
 		json.NewEncoder(w).Encode([]models.User{})
