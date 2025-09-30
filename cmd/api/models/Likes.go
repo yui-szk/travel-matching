@@ -5,6 +5,7 @@ import "database/sql"
 type LikeContent struct {
 	ID       int    `json:"id"`
 	UserID   int    `json:"user_id"`
+	Title    string `json:"title"`      // ← ここを追加
 	Summary  string `json:"summary"`
 	ImageURL string `json:"image_url"`
 	Location string `json:"location"`
@@ -23,7 +24,7 @@ type Like struct {
 func GetLikedContents(db *sql.DB) ([]LikeContent, error) {
 	//SQL文(contentsとlikesで一致するものを取得する)
 	query := `
-	SELECT c.id, l.user_id, c.summary, c.image_url, c.location
+	SELECT c.id, l.user_id, c.title, c.summary, c.image_url, c.location
 	FROM contents c
 	JOIN likes l ON c.id = l.content_id
 	`
@@ -36,7 +37,7 @@ func GetLikedContents(db *sql.DB) ([]LikeContent, error) {
 	contents := []LikeContent{}
 	for rows.Next() {
 		var c LikeContent
-		if err := rows.Scan(&c.ID, &c.UserID, &c.Summary, &c.ImageURL, &c.Location); err != nil {
+		if err := rows.Scan(&c.ID, &c.UserID, &c.Title ,&c.Summary, &c.ImageURL, &c.Location); err != nil {
 			return nil, err
 		}
 		contents = append(contents, c)
