@@ -3,8 +3,11 @@ package handlers
 import (
 	"database/sql"
 	"encoding/json"
+	"fmt"
 	"log"
 	"net/http"
+	"strconv"
+	"strings"
 
 	"github.com/TechLoCo/intern-202509-regional-app/cmd/api/models"
 )
@@ -20,7 +23,6 @@ func NewContentsHandler(db *sql.DB) *ContentsHandler {
 }
 
 func (h *ContentsHandler) GetContents(w http.ResponseWriter, r *http.Request) {
-	log("Call GetContents");
 	// GETリクエスト以外は拒否
 	if r.Method != http.MethodGet {
 		http.Error(w, "Method not allowed", http.StatusMethodNotAllowed)
@@ -88,7 +90,7 @@ func (h *ContentsHandler) GetContents(w http.ResponseWriter, r *http.Request) {
 		categories = append(categories, category)
 	}
 
-	// rowsCastegoryの反復処理中にエラーが発生した場合のチェック
+	// rowsCategoryの反復処理中にエラーが発生した場合のチェック
 	if err := rowsCategory.Err(); err != nil {
 		log.Printf("Rows iteration error: %v", err)
 		http.Error(w, "Failed during database iteration", http.StatusInternalServerError)
@@ -138,9 +140,8 @@ func convertNullStringToString(sqlString sql.NullString) string {
 }
 
 
-// カテゴリIDで絞り込んだコンテンツ一覧を返すハンドラ
+// カテゴリIDで絞り込んだコンテンツ一覧を返す
 func (h *ContentsHandler) GetContentsByCategory(w http.ResponseWriter, r *http.Request) {
-	log("Call GetContentsByCategory");
 	// GETリクエスト以外は拒否
 	if r.Method != http.MethodGet {
 		http.Error(w, "Method not allowed", http.StatusMethodNotAllowed)
@@ -263,8 +264,6 @@ func (h *ContentsHandler) GetContentsByCategory(w http.ResponseWriter, r *http.R
 			}
 			itemsRes = append(itemsRes, itemRes)
 		}
-
-		log(itemRes);
 
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 
