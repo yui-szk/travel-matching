@@ -1,5 +1,6 @@
 import {useState} from 'react'
 import {fetchContentsByCategory} from '../api/api'
+import type { Content } from '../types/types';
 
 const categories = [
     {id: 1, label: '食べ物', checked: false},
@@ -8,7 +9,12 @@ const categories = [
     {id: 4, label: '施設', checked: false},
 ]
 
-export function SearchScreen() {
+type SearchScreenProps = {
+    setCards: (cards: Content[]) => void;
+    setActiveTab: (React.Dispatch<React.SetStateAction<"home" | "search" | "likes" | "user">>);
+};
+
+export function SearchScreen({ setCards, setActiveTab }: SearchScreenProps) {
     const [selectedCategories, setSelectedCategories] = useState<number[]>([])
 
     const handleCategoryToggle = (categoryId: number) => {
@@ -26,8 +32,9 @@ export function SearchScreen() {
         }
         try {
             const contents = await fetchContentsByCategory(selectedCategories);
-            console.log('Fetched contents:', contents)
-            // TODO: 取得したcontentsを画面に表示する処理を追加
+            console.log('Fetched contents:', contents);
+            setCards(contents);
+            setActiveTab('home');
         } catch (error) {
             console.error('API error:', error)
             alert('コンテンツ取得に失敗しました')
