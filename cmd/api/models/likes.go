@@ -18,8 +18,6 @@ type Like struct {
 	ContentID int `json:"content_id"`
 }
 
-
-//AIで生成したコードを対話しながら改良しました(ベースはAIです)========================
 // GetLikedContentはLikeしたコンテンツをデータベースから取得します
 func GetLikedContents(db *sql.DB) ([]LikeContent, error) {
 	//SQL文(contentsとlikesで一致するものを取得する)
@@ -44,4 +42,3 @@ func GetLikedContents(db *sql.DB) ([]LikeContent, error) {
 	}
 	return contents, rows.Err()
 }
-//AIで生成したコードを対話しながら改良しました(ベースはAIです)============================

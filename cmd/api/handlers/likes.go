@@ -7,7 +7,6 @@ import (
 	"github.com/TechLoCo/intern-202509-regional-app/cmd/api/models"
 )
 
-//AIで生成したコードを対話しながら改良しました(ベースはAIです)========================
 type LikesHandler struct {
 	db *sql.DB
 }
@@ -31,7 +30,7 @@ func (h *LikesHandler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 }
 
 
-//GET処理(`likes`テーブル入っているcontent_idを取得し、必要なデータを取得する)===========================================================
+//GET処理(`likes`テーブル入っているcontent_idを取得し、必要なデータを取得する)
 func (h *LikesHandler)GetLikedHandler(w http.ResponseWriter, r *http.Request){
     contents, err := models.GetLikedContents(h.db)
     if err != nil {
@@ -42,11 +41,8 @@ func (h *LikesHandler)GetLikedHandler(w http.ResponseWriter, r *http.Request){
     w.Header().Set("Content-Type", "application/json")
     json.NewEncoder(w).Encode(contents)
     }
-//AIで生成したコードを対話しながら改良しました(ベースはAIです)========================
 
-
-
-//POST処理(likeをしたものをlikesテーブルに追加する)==============================================
+//POST処理(likeをしたものをlikesテーブルに追加する)
 // PostLikesRequest はいいね追加リクエストの構造体です
 type PostLikesRequest struct {
 	UserID    int `json:"user_id"`
@@ -101,7 +97,6 @@ func (h *LikesHandler) PostLikesHandler(w http.ResponseWriter, r *http.Request) 
 		req.UserID, req.ContentID,
 	).Scan(&exists)
 
-	// AIにステータスコード500を送るための方法を聞いた
 	if err != nil {
 		log.Printf("DB query error: %v", err)
 		w.WriteHeader(http.StatusInternalServerError)
@@ -112,7 +107,6 @@ func (h *LikesHandler) PostLikesHandler(w http.ResponseWriter, r *http.Request) 
 		return
 	}
 
-	// AIにステータスコード400を送るための方法を聞いた
 	if exists {
 		w.WriteHeader(http.StatusBadRequest)
 		json.NewEncoder(w).Encode(PostLikesResponse{
@@ -127,8 +121,6 @@ func (h *LikesHandler) PostLikesHandler(w http.ResponseWriter, r *http.Request) 
 		"INSERT INTO likes (user_id, content_id) VALUES (?, ?)",
 		req.UserID, req.ContentID,
 	)
-
-	// エラーハンドリングのやり方もAIに聞きました
 
 	// サーバーエラーチェック
 	if err != nil {

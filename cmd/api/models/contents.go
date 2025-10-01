@@ -10,7 +10,7 @@ type Content struct {
 	CategoryID  int
 	ImageURL    string
 	Title       string
-	Summary     sql.NullString // NULLを許容するTEXT/VARCHARカラムにはsql.NullStringを使用 AIで調べた
+	Summary     sql.NullString
 	Description sql.NullString
 	WebsiteURL  sql.NullString
 	Location    sql.NullString
@@ -29,7 +29,7 @@ type ResContent struct {
 	Category    string `json:"category"`
 	ImageURL    string `json:"image_url"`
 	Title       string `json:"title"`
-	Summary     string `json:"summary"` // NULLを許容するTEXT/VARCHARカラムにはsql.NullStringを使用 AIで調べた
+	Summary     string `json:"summary"`
 	Description string `json:"description"`
 	WebsiteURL  string `json:"website_url"`
 	Location    string `json:"location"`

@@ -46,7 +46,7 @@ function App() {
                 try {
                     // APIを呼び出してLikeを追加
                     await createLikeRecord({
-                        user_id: 1, // 仮のユーザーID
+                        user_id: 1, // HACK: 仮のユーザーID
                         content_id: cards[0].id
                     });
 
@@ -76,7 +76,7 @@ function App() {
             try {
                 // APIを呼び出してLikeを追加
                 await createLikeRecord({
-                    user_id: 1, // 仮のユーザーID
+                    user_id: 1, // HACK: 仮のユーザーID
                     content_id: cards[0].id
                 });
 
