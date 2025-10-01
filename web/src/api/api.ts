@@ -4,9 +4,7 @@ import type {ApiError, Content, LikeContent, LikeRecordInput} from "../types/typ
 
 
 // APIのベースURL（開発時はlocalhost:8080）
-// const API_BASE_URL = 'http://localhost:8080';
-// 仕方なく。
-const API_BASE_URL = 'https://api.intern-202509.minguu42.dev';
+const API_BASE_URL = 'http://localhost:8080';
 
 // APIエラーをthrowするためのヘルパー関数
 export const throwApiError = async (response: Response): Promise<never> => {
